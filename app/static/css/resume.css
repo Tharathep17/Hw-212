@@ -1,0 +1,78 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(209, 202, 202);
+    color: #464646;
+    line-height: 1.6;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+.resume-head {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 10px;
+    background-color: rgb(53, 48, 48);
+    color: whitesmoke;
+}
+
+.education-item h3, 
+.skill-item h3
+.project-item h3{
+    font-size: 18px;
+}
+
+.project-item ul {
+    padding-left: 30px;
+}
+
+.resume-section {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.table-exam {
+    text-align: center;
+    margin-top: 10px;
+    background-color: rgb(53, 48, 48);
+    color: white;
+    padding-bottom: 40px;
+}
+
+.table-exam h1{
+    padding: 10px;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+h2 {
+    border-bottom: 2px solid rgb(53, 48, 48);
+    padding-bottom: 1px;
+}
+
+h3 {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+footer {
+    background-color: white;
+}
+
+table {
+    width: 45%;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 2px solid wheat;
+    padding: 8px 12px;
+}
