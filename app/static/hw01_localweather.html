@@ -8,6 +8,10 @@
 </head>
 <body>
     <h1>Chaing Mai AQI<h1>
+    <h2>current</h2>
+    <p> </p>
+    <h2>next_hr</h2>
+
     <script>
         (function () {
             $.getJSON("/weather", function (data) {
@@ -19,12 +23,25 @@
             $("<ul/>", {
                 "class": "my-new-list",
                 html: items.join("")
-            }).appendTo("body");
+            }).appendTo("p");
+        });
+    })();
+    </script>
+        <script>
+        (function () {
+            $.getJSON("/weather", function (data) {
+            let items = [];
+            $.each(data, function (key, val) {
+                items.push("<li>" + key + ": " + val + "</li>");
+            });
+
+            $("<ul/>", {
+                "class": "my-new-list",
+                html: items.join("")
+            }).appendTo("p");
         });
     })();
     </script>
 
-    <h2>current</h2>
-    <h2>next_hr</h2>
 </body>
 </html>
