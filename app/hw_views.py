@@ -76,7 +76,7 @@ def api_weather():
 
 @app.route('/hw03/prcp')
 def hw03_prcp():
-    url_hw03 = "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=7.0084&longitude=100.4767&start_date=2026-08-08&end_date=2026-09-09&daily=precipitation_sum&hourly=temperature_2m&timezone=Asia%2FBangkok"
+    url_hw03 = "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=7.0084&longitude=100.4767&start_date=2025-11-01&end_date=2025-12-07&daily=precipitation_sum&timezone=Asia%2FBangkok"
     response_hw03 = read_web_page(url_hw03)
     
     data_time = json.loads(response_hw03)["daily"]["time"]
