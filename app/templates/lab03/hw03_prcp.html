@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--name-->
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precipitation Calendar - Hat Yai</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hw03.css') }}">
+</head>
+
+<body>
+  <h2>Precipitation Calendar - Hat Yai</h2>
+  <!-- Add table structure here -->
+
+  <table>
+    <tr>
+    {% for m in data_month %}
+      <th> {{ m[0] + " " + m[1] }}</th>
+    {% endfor %}
+    </tr>
+
+
+    {% for i in range(1, 32) %}
+      <tr>
+        {% for x in data.keys() %}
+          <td> {{ i }}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+
+
+
+    
+    
+  </table>
+
+</body>
+
+
+</html>
+
+
