@@ -76,7 +76,7 @@ def api_weather():
 
 @app.route('/hw03/prcp')
 def hw03_prcp():
-    url_hw03 = "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=7.0084&longitude=100.4767&start_date=2025-11-01&end_date=2025-12-07&daily=precipitation_sum&timezone=Asia%2FBangkok"
+    url_hw03 = "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=7.0084&longitude=100.4767&start_date=2026-08-08&end_date=2026-09-09&daily=precipitation_sum&hourly=temperature_2m&timezone=Asia%2FBangkok"
     response_hw03 = read_web_page(url_hw03)
     
     data_time = json.loads(response_hw03)["daily"]["time"]
@@ -86,7 +86,11 @@ def hw03_prcp():
     temp = []
     data_month = []
     arrow_temp = ""
+    temp_data = []
+    temp_day = data_time[0][8:]
+    c = 0
 
+    result = []
     for date in range(len(data_time)):
         date_object = datetime.strptime(data_time[date], '%Y-%m-%d')
         day_of_week = date_object.strftime('%a')[:2]
@@ -102,13 +106,58 @@ def hw03_prcp():
                 arrow_temp = " "
 
         temp = [month, data_time[date][:4]]
-        if month not in day.keys():
-            day[month] = [(data_time[date][8:], day_of_week, arrow_temp, data_sum[date])]
-        else:
-            day[month].append([data_time[date][8:], day_of_week, arrow_temp, data_sum[date]])
-        
         if(temp not in data_month):
             data_month.append(temp)
+            
+        if month not in day.keys():
+            day[month] = [(data_time[date][8:], day_of_week, arrow_temp, str(data_sum[date]))]
+        else:
+            day[month].append([data_time[date][8:], day_of_week, arrow_temp, str(data_sum[date])])
 
-    #return jsonify(data_month, day)
-    return render_template('lab03/hw03_prcp.html', data=day, data_month=data_month)
+    n = data_time[0][5:7]
+    for date in range(len(data_time)):
+        if date != 0:
+            n = data_time[date][5:7]
+
+        date_object = datetime.strptime(data_time[date], '%Y-%m-%d')
+        day_of_week = date_object.strftime('%a')[:2]
+        month = date_object.strptime(data_time[date][5:7], '%m').strftime("%b")
+        if date != 0:
+            if data_sum[date] < data_sum[date - 1]:
+                arrow_temp = "↓"
+            elif data_sum[date] > data_sum[date - 1]:
+                arrow_temp = "↑"
+            elif data_sum[date] == data_sum[date - 1]:
+                arrow_temp = "↔"
+            else:
+                arrow_temp = " "
+
+            if date < len(data_time) - 1:
+                if n == data_time[date+1][5:7]:
+                    temp_data.append([data_time[date][8:], day_of_week, arrow_temp, str(data_sum[date])])
+                elif n != data_time[date+1][5:7]:
+                    temp_data.append([data_time[date][8:], day_of_week, arrow_temp, str(data_sum[date])])
+                    result.append(temp_data)
+                    temp_data = []   
+            else:
+                temp_data.append([data_time[date][8:], day_of_week, arrow_temp, str(data_sum[date])])
+                result.append(temp_data)
+
+        else:
+            temp_data.append([data_time[date][8:], day_of_week, arrow_temp, str(data_sum[date])])
+
+
+
+    for j in range(len(result)):
+        c = 1
+        min = int(result[j][0][0])
+        while c < min:
+            result[j].insert(0, ["", "", "", ""])
+            c += 1
+            
+        while len(result[j]) < 31:
+            result[j].append(["", "", "", ""])
+        
+
+    #return jsonify(result[0][0])
+    return render_template('lab03/hw03_prcp.html', data=result, data_month=data_month, count=len(result))
