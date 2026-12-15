@@ -4,8 +4,9 @@
 
 import json
 from urllib.request import urlopen
-from flask import jsonify
+from flask import jsonify, render_template
 from app import app
+from datetime import datetime
 
 
 def read_web_page(url):
@@ -72,3 +73,42 @@ def hw01_localweather():
 def api_weather():
     return app.send_static_file('hw01_localweather.html')
 
+
+@app.route('/hw03/prcp')
+def hw03_prcp():
+    url_hw03 = "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=7.0084&longitude=100.4767&start_date=2025-11-01&end_date=2025-12-07&daily=precipitation_sum&timezone=Asia%2FBangkok"
+    response_hw03 = read_web_page(url_hw03)
+    
+    data_time = json.loads(response_hw03)["daily"]["time"]
+    data_sum = json.loads(response_hw03)["daily"]["precipitation_sum"]
+
+    day = {}
+    temp = []
+    data_month = []
+    arrow_temp = ""
+
+    for date in range(len(data_time)):
+        date_object = datetime.strptime(data_time[date], '%Y-%m-%d')
+        day_of_week = date_object.strftime('%a')[:2]
+        month = date_object.strptime(data_time[date][5:7], '%m').strftime("%b")
+        if date != 0:
+            if data_sum[date] < data_sum[date - 1]:
+                arrow_temp = "↓"
+            elif data_sum[date] > data_sum[date - 1]:
+                arrow_temp = "↑"
+            elif data_sum[date] == data_sum[date - 1]:
+                arrow_temp = "↔"
+            else:
+                arrow_temp = " "
+
+        temp = [month, data_time[date][:4]]
+        if month not in day.keys():
+            day[month] = [(data_time[date][8:], day_of_week, arrow_temp, data_sum[date])]
+        else:
+            day[month].append([data_time[date][8:], day_of_week, arrow_temp, data_sum[date]])
+        
+        if(temp not in data_month):
+            data_month.append(temp)
+
+    #return jsonify(data_month, day)
+    return render_template('lab03/hw03_prcp.html', data=day, data_month=data_month)
