@@ -161,3 +161,7 @@ def hw03_prcp():
 
     #return jsonify(result[0][0])
     return render_template('lab03/hw03_prcp.html', data=result, data_month=data_month, count=len(result))
+
+@app.route("/hw04")
+def hw04_rwd():
+    return app.send_static_file('hw04_rwd.html')
