@@ -1,0 +1,122 @@
+.good {
+    background-color: #00E400;
+}
+.moderate {
+    background-color: #ffff00;
+}
+.unhealthy-sensitive {
+    background-color: #ff7e00;
+}
+.unhealthy {
+    background-color: #ff0000
+}
+.very-unhealthy {
+    background-color: #8f3f97;
+}
+.hazardous {
+    background-color: #7e0023;
+}
+
+.icon-good {
+    background-image: url('../ico/good.png');
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center center;
+    display: inline-block; 
+    width: 90%; 
+    height: 0; 
+    padding-bottom: 60%; /* Maintains aspect ratio */
+    margin: auto; 
+}
+
+.icon-moderate {
+    background-image: url('../ico/moderate.png');
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center center;
+    display: inline-block; 
+    width: 90%; 
+    height: 0; 
+    padding-bottom: 60%; /* Maintains aspect ratio */
+    margin: auto; 
+}
+
+.icon-unhealthy-sensitive {
+    background-image: url('../ico/unhealthy-sensitive.png');
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center center;
+    display: inline-block; 
+    width: 90%; 
+    height: 0; 
+    padding-bottom: 60%; /* Maintains aspect ratio */
+    margin: auto; 
+}
+
+.icon-unhealthy {
+    background-image: url('../ico/unhealthy.png');
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center center;
+    display: inline-block; 
+    width: 90%; 
+    height: 0; 
+    padding-bottom: 60%; /* Maintains aspect ratio */
+    margin: auto; 
+}
+
+.icon-very-unhealthy {
+    background-image: url('../ico/very-unhealthy.png');
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center center;
+    display: inline-block; 
+    width: 90%; 
+    height: 0; 
+    padding-bottom: 60%; /* Maintains aspect ratio */
+    margin: auto; 
+}
+
+.icon-harzadous {
+    background-image: url('../ico/hazardous.png');
+    background-size: contain; 
+    background-repeat: no-repeat;
+    background-position: center center;
+    display: inline-block; 
+    width: 90%; 
+    height: 0; 
+    padding-bottom: 60%; /* Maintains aspect ratio */
+    margin: auto; 
+}
+
+
+.container-fluid {
+    background-color: #ffffff;
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.row {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.col-sm-3 {
+    margin: auto;
+}
+
+.aqi-status {
+    text-align: center;
+}
+
+.badge {
+    border: 2px;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.text {
+    color: white;
+}
+
