@@ -10,91 +10,10 @@
 </head>
 
 <body>
-
-  {% set data = [
-    { "aqi": 49,
-      "city": "Chiang Mai",
-      "date": "10 December 2023",
-      "forecast": [
-        { "aqi": 70, "day": "Dec 11", "quality-class": "moderate"}, 
-        { "aqi": 93, "day": "Dec 12", "quality-class": "moderate" }, 
-        { "aqi": 117, "day": "Dec 13", "quality-class": "unhealthy-sensitive" }
-      ], 
-      "quality-class": "good" },
-    { "aqi": 145,
-      "city": "Ubon Ratchathani",
-      "date": "23 December 2026",
-      "forecast": [
-        { "aqi": 78, "day": "Dec 24", "quality-class": "moderate" },
-        { "aqi": 73, "day": "Dec 25", "quality-class": "moderate" },
-        { "aqi": 58, "day": "Dec 26", "quality-class": "moderate" }
-      ],
-      "quality-class": "unhealthy-sensitive"
-    },
-    { "aqi": 26,
-      "city": "Phuket",
-      "date": "23 December 2026",
-      "forecast": [
-        { "aqi": 68, "day": "Dec 24", "quality-class": "moderate" },
-        { "aqi": 57, "day": "Dec 25", "quality-class": "moderate" },
-        { "aqi": 34, "day": "Dec 26", "quality-class": "good" }
-      ],
-      "quality-class": "good"
-    },
-    { "aqi": 182,
-      "city": "Bangkok",
-      "date": "23 December 2026",
-      "forecast": [
-        { "aqi": 150, "day": "Dec 24", "quality-class": "unhealthy-sensitive" },
-        { "aqi": 214, "day": "Dec 25", "quality-class": "very-unhealthy" },
-        { "aqi": 310, "day": "Dec 26", "quality-class": "hazardous" }
-      ],
-      "quality-class": "unhealthy"
-    },
-    { "aqi": 38, 
-      "city": "Nan", 
-      "date": "23 December 2026", 
-      "forecast": [
-        { "aqi": 45, "day": "Dec 24", "quality-class": "good" },
-        { "aqi": 62, "day": "Dec 25", "quality-class": "moderate" },
-        { "aqi": 84, "day": "Dec 26", "quality-class": "moderate" }
-      ], 
-      "quality-class": "good" 
-    },
-    { "aqi": 92, 
-      "city": "Khon Kaen", 
-      "date": "23 December 2026",
-      "forecast": [
-        { "aqi": 105, "day": "Dec 24", "quality-class": "unhealthy-sensitive" },
-        { "aqi": 88, "day": "Dec 25", "quality-class": "moderate" },
-        { "aqi": 76, "day": "Dec 26", "quality-class": "moderate" }
-      ], 
-      "quality-class": "moderate"
-    },
-    { "aqi": 235, 
-      "city": "Mae Sai", 
-      "date": "23 December 2026", 
-      "forecast": [
-        { "aqi": 198, "day": "Dec 24", "quality-class": "unhealthy" },
-        { "aqi": 260, "day": "Dec 25", "quality-class": "very-unhealthy" },
-        { "aqi": 175, "day": "Dec 26", "quality-class": "unhealthy" }
-        ], 
-        "quality-class": "very-unhealthy" 
-      },
-      { "aqi": 340, 
-        "city": "Lampang",
-        "date": "23 December 2026",
-        "forecast": [
-          { "aqi": 290, "day": "Dec 24", "quality-class": "very-unhealthy" },
-          { "aqi": 325, "day": "Dec 25", "quality-class": "hazardous" },
-          { "aqi": 160, "day": "Dec 26", "quality-class": "unhealthy" }
-        ], 
-        "quality-class": "hazardous" }
-    ]%}
-
+    
   <div class="container-fluid">
     <div class="row">
-      {%for item in data %}
+      {%for item in cities %}
         <div class="col-sm-3 col-md-6 col-lg-3">
           <div class="card">
             <div class="card-header">
