@@ -165,3 +165,7 @@ def hw03_prcp():
 @app.route("/hw04")
 def hw04_rwd():
     return app.send_static_file('hw04_rwd.html')
+
+@app.route("/hw05")
+def hw05_aqicard():
+    return render_template("hw05_aqicard.html")
