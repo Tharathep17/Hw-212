@@ -167,7 +167,7 @@ def hw04_rwd():
     return app.send_static_file('hw04_rwd.html')
 
 
-@app.route("/hw05@app.route("/hw05/aqicard")
+@app.route("/hw05/aqicard")
 def hw05_aqicard():
     url_chi = "https://api.waqi.info/feed/chiang-mai/?token=7cef7e831f0281f8ae6fe714500df577d36ed64f"
     response_chi = read_web_page(url_chi)
