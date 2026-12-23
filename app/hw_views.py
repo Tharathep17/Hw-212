@@ -193,7 +193,7 @@ def hw05_aqicard():
     url_ban = "https://api.waqi.info/feed/bangkok/?token=7cef7e831f0281f8ae6fe714500df577d36ed64f"
     response_ban = read_web_page(url_ban)
     data_ban = json.loads(response_ban)["data"]
-    ban = {"aqi": data_ban["aqi"], "city": "Bankok",
+    ban = {"aqi": data_ban["aqi"], "city": "Bangkok",
             "date": datetime.strptime(data_ban["time"]["iso"][:10], "%Y-%m-%d").strftime("%d %B %Y"),
             "forecast": [], "quality-class": "none"}
 
@@ -231,5 +231,5 @@ def hw05_aqicard():
 
 
     #return jsonify(chi)
-    return jsonify(cities)
-    #return render_template('hw05_aqicard.html')
+    #return jsonify(cities)
+    return render_template('hw05_aqicard.html', cities=cities)
