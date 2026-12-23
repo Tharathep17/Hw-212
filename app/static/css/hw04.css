@@ -11,13 +11,16 @@
     background-color: #ff7e00;
 }
 .unhealthy {
-    background-color: #ff0000
+    background-color: #ff0000;
+    color: white;
 }
 .very-unhealthy {
     background-color: #8f3f97;
+    color: white;
 }
 .hazardous {
     background-color: #7e0023;
+    color: white;
 }
 
 .icon-good {
