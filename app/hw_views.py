@@ -166,6 +166,70 @@ def hw03_prcp():
 def hw04_rwd():
     return app.send_static_file('hw04_rwd.html')
 
-@app.route("/hw05")
+
+@app.route("/hw05@app.route("/hw05/aqicard")
 def hw05_aqicard():
-    return render_template("hw05_aqicard.html")
+    url_chi = "https://api.waqi.info/feed/chiang-mai/?token=7cef7e831f0281f8ae6fe714500df577d36ed64f"
+    response_chi = read_web_page(url_chi)
+    data_chi = json.loads(response_chi)["data"]
+    chi = {"aqi": data_chi["aqi"], "city": "Chiang Mai",
+            "date": datetime.strptime(data_chi["time"]["iso"][:10], "%Y-%m-%d").strftime("%d %B %Y"),
+            "forecast": [], "quality-class": "none"}
+
+    url_ubo = "https://api.waqi.info/feed/ubon-ratchathani/?token=7cef7e831f0281f8ae6fe714500df577d36ed64f"
+    response_ubo = read_web_page(url_ubo)
+    data_ubo = json.loads(response_ubo)["data"]
+    ubo = {"aqi": data_ubo["aqi"], "city": "Ubon Ratchathani",
+            "date": datetime.strptime(data_ubo["time"]["iso"][:10], "%Y-%m-%d").strftime("%d %B %Y"),
+            "forecast": [], "quality-class": "none"}
+
+    url_phu = "https://api.waqi.info/feed/phuket/?token=7cef7e831f0281f8ae6fe714500df577d36ed64f"
+    response_phu = read_web_page(url_phu)
+    data_phu = json.loads(response_phu)["data"]
+    phu = {"aqi": data_phu["aqi"], "city": "Phuket",
+            "date": datetime.strptime(data_phu["time"]["iso"][:10], "%Y-%m-%d").strftime("%d %B %Y"),
+            "forecast": [], "quality-class": "none"}
+
+    url_ban = "https://api.waqi.info/feed/bangkok/?token=7cef7e831f0281f8ae6fe714500df577d36ed64f"
+    response_ban = read_web_page(url_ban)
+    data_ban = json.loads(response_ban)["data"]
+    ban = {"aqi": data_ban["aqi"], "city": "Bankok",
+            "date": datetime.strptime(data_ban["time"]["iso"][:10], "%Y-%m-%d").strftime("%d %B %Y"),
+            "forecast": [], "quality-class": "none"}
+
+    cities = [chi, ubo, phu, ban]
+    datas = [data_chi, data_ubo, data_phu, data_ban]
+
+    def quality_check(aqi):
+        if aqi < 51:
+            return "good"
+
+        elif aqi < 101:
+            return "moderate"
+
+        elif aqi < 151:
+            return "unhealthy-sensitive"
+
+        elif aqi < 201:
+            return "unhealthy"
+
+        elif aqi < 301:
+            return "very-unhealthy"
+
+        else:
+            return "hazardous"
+
+    for i in range(0, 4):
+        cities[i]["quality-class"] = quality_check(cities[i]["aqi"])
+
+        for j in range(3, 6):
+            day = {"aqi": datas[i]["forecast"]["daily"]["pm25"][j]["avg"],
+                    "day": datetime.strptime(datas[i]["forecast"]["daily"]["pm25"][j]["day"], "%Y-%m-%d").strftime("%b %d")}
+            day["quality-class"] = quality_check(day["aqi"])
+
+            cities[i]["forecast"].append(day)
+
+
+    #return jsonify(chi)
+    return jsonify(cities)
+    #return render_template('hw05_aqicard.html')
